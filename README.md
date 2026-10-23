@@ -1,8 +1,9 @@
 # Digital VLSI Design: 4-bit Array Multiplier from RTL to GDSII
 
 ## Team Information
-- **Team Member 1**: [Name] - [Roll Number]
-- **Team Member 2**: [Name] - [Roll Number]
+- **Team Member 1**: Sanjana Sheela - 2023102027
+- **Team Member 2**: Ritama Sanyal - 2023112027
+- **Team Member 3**: Priyanshi Jain - 2023112019
 
 ---
 
@@ -126,11 +127,26 @@ cd /foss/designs/mult_array
    ```
    *(Or `python3 -m librelane config.json`)*
 
+   Timing-closure attempts (start at 1.2 × 2.75 = 3.3 → 3.5 ns, +0.5 ns per failing run):
+
+   | Run | CLOCK_PERIOD (ns) | Worst setup slack, ss corner (ns) | DRC / LVS | Result |
+   |-----|-------------------|-----------------------------------|-----------|--------|
+   | 1   | 3.5 | -1.801 | 0 / 0 | Fail |
+   | 2   | 4.0 | -1.321 | 0 / 0 | Fail |
+   | 3   | 4.5 | -0.828 | 0 / 0 | Fail |
+   | 4   | 5.0 | -0.328 | 0 / 0 | Fail |
+   | 5   | 5.5 | -0.071 | 0 / 0 | Fail |
+   | 6   | 6.0 | -0.048 | 0 / 0 | Fail |
+   | 7   | 6.5 | -0.128 | 0 / 0 | Fail |
+   | 8   | 7.0 | +0.241 | 0 / 0 | Pass (final; `pnr/metrics.json`, `pnr/mult_array.gds`) |
+
+   Final setting: `"CLOCK_PERIOD": 7.0`. All eight runs used LibreLane 3.0.14.
+
 3. Copy final deliverables:
    ```bash
    # In pnr/
    cp runs/<latest-run>/final/metrics.json ./metrics.json
-   cp runs/<latest-run>/final/*.gds ./mult_array.gds
+   cp runs/<latest-run>/final/gds/mult_array.gds ./mult_array.gds
    ```
 
 4. View the final GDSII layout in KLayout:
@@ -145,10 +161,6 @@ cd /foss/designs/mult_array
 ```
 mult_array/
 |-- README.md
-|-- run_part_a.sh
-|-- run_part_b.sh
-|-- run_part_c.sh
-|-- run_part_d.sh
 |-- rtl/
 |   |-- full_adder.v
 |   `-- mult_array.v
